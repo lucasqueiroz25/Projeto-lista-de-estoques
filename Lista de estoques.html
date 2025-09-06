@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de estoque</title>
+</head>
+<body>
+<script>
+    // Array em memória (não persiste após atualizar a página)
+    const produtos = [];
+
+    let opcoes;
+
+    do {
+        opcoes = Number(prompt(
+            "Escolha uma opção:\n" +
+            "1º Cadastrar produto\n" +
+            "2º Listar produtos\n" +
+            "3º Atualizar produtos\n" +
+            "4º Remover produtos\n" +
+            "5º Exibir valor do estoque\n" +
+            "6º Sair"
+        ));
+
+        switch(opcoes){
+
+            case 1: // Cadastrar produto
+                const cadastro = {
+                    nome: prompt("Qual o nome do produto?"),
+                    preco: Number(prompt("Qual o valor do produto?")),
+                    quantidade: Number(prompt("Qual a quantidade?"))
+                };
+                produtos.push(cadastro);
+                alert("Produto cadastrado com sucesso!");
+                break;
+
+            case 2: // Listar produtos
+                if(produtos.length === 0){
+                    alert("Nenhum produto cadastrado.");
+                } else {
+                    let lista = "Produtos cadastrados:\n";
+                    for (let i = 0; i < produtos.length; i++){
+                        lista += `${i+1}: ${produtos[i].nome} - Preço: R$${produtos[i].preco} - Quantidade: ${produtos[i].quantidade}\n`;
+                    }
+                    alert(lista);
+                }
+                break;
+
+            case 3: // Atualizar produtos
+                const atualizar = prompt("Qual o nome do produto que deseja atualizar?");
+                let encontradoAtualizar = false;
+                for (let i = 0; i < produtos.length; i++){
+                    if(produtos[i].nome.toLowerCase() === atualizar.toLowerCase()){
+                        produtos[i].preco = Number(prompt("Qual o novo preço do produto?"));
+                        produtos[i].quantidade = Number(prompt("Qual a nova quantidade do produto?"));
+                        encontradoAtualizar = true;
+                        break;
+                    }
+                }
+                if(encontradoAtualizar){
+                    alert("Produto atualizado com sucesso!");
+                } else {
+                    alert("Produto não encontrado");
+                }
+                break;
+
+            case 4: // Remover produtos
+                const remover = prompt("Qual o nome do produto que deseja remover?");
+                let encontradoRemover = false;
+                for (let i = 0; i < produtos.length; i++){
+                    if(produtos[i].nome.toLowerCase() === remover.toLowerCase()){
+                        produtos.splice(i, 1);
+                        encontradoRemover = true;
+                        break;
+                    }
+                }
+                if(encontradoRemover){
+                    alert("Produto removido com sucesso!");
+                } else {
+                    alert("Produto não encontrado");
+                }
+                break;
+
+            case 5: // Valor total do estoque
+                let valorTotal = 0;
+                for(let i = 0; i < produtos.length; i++){
+                    valorTotal += produtos[i].preco * produtos[i].quantidade;
+                }
+                alert(`Valor total do estoque: R$${valorTotal.toFixed(2)}`);
+                break;
+
+            case 6:
+                alert("Saindo do sistema...");
+                break;
+
+            default:
+                alert("Opção inválida");
+        }
+
+    } while(opcoes !== 6);
+</script>
+</body>
+</html>
